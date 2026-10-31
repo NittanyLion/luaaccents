@@ -57,24 +57,28 @@ local function process(line)
   end
   if not found then return line end
   local out = {}
-  local pending -- previous codepoint, held back until we know what follows
+  local pending -- base so far with its accents, held back until we know what follows
+  local accented = false -- whether pending already carries an accent
   for _, c in utf8.codes(line) do
     local repl = mappings[c]
     if repl then
       if pending then
-        out[#out + 1] = repl .. utf8.char(pending)
-        pending = nil
+        -- the first combining character is nearest the base, so each
+        -- further one wraps what we have so far
+        pending = repl .. (accented and "{" .. pending .. "}" or pending)
+        accented = true
       else
-        -- a combining character with no base character (or following
-        -- another combining character) is passed through unchanged
+        -- a combining character with no base character is passed
+        -- through unchanged
         out[#out + 1] = utf8.char(c)
       end
     else
-      if pending then out[#out + 1] = utf8.char(pending) end
-      pending = c
+      if pending then out[#out + 1] = pending end
+      pending = utf8.char(c)
+      accented = false
     end
   end
-  if pending then out[#out + 1] = utf8.char(pending) end
+  if pending then out[#out + 1] = pending end
   return table.concat(out)
 end
 
