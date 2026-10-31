@@ -1,6 +1,6 @@
 % ctan-o-mat description file for the luamathaccents package.
 \pkg{luamathaccents}
-\version{1.0}
+\version{1.1}
 \author{Joris Pinkse}
 \email{pinkse@gmail.com}
 \uploader{Joris Pinkse}
@@ -8,21 +8,16 @@
 \license{lppl1.3c}
 \repository{https://github.com/NittanyLion/luamathaccents}
 \bugtracker{https://github.com/NittanyLion/luamathaccents/issues}
-\update{false}
+\update{true}
 \topic{luatex}
 \topic{maths}
 \topic{unicode}
 \begin{announcement}
-luamathaccents lets you type accented mathematical symbols directly in
-your source file using Unicode combining characters. With the package
-loaded, the two-character sequence "x" + U+0302 (combining circumflex
-accent) -- which your editor displays as an accented letter -- is
-rewritten on input to "\hat x", and likewise for two dozen other
-combining characters (grave, acute, tilde, macron, breve, dot,
-diaeresis, caron, vector arrow, harpoons, and more).
-
-The package uses LuaTeX's process_input_buffer callback and therefore
-requires LuaLaTeX. This is the first release.
+Version 1.1 stacks several combining characters on one base character
+instead of converting only the first: "x" + U+0302 + U+0302 is now
+rewritten on input to "\hat{\hat x}", with the first combining character
+nearest the base. Previously the characters after the first were passed
+through unchanged and usually produced no output.
 \end{announcement}
 \summary{Use Unicode combining accents in math input with LuaLaTeX}
 \begin{description}
@@ -36,8 +31,8 @@ process_input_buffer callback and therefore requires LuaLaTeX. Some of
 the rarer generated commands are provided by unicode-math.
 \end{description}
 \begin{note}
-First release. This replaces my earlier upload of the same package
-under the name "luaaccents", renamed to "luamathaccents" at the
-request of the CTAN reviewer.
+Update of the existing package to version 1.1: several combining
+characters on one base character are now stacked. No change to the
+file layout.
 \end{note}
 \file{luamathaccents.zip}

@@ -1,6 +1,6 @@
 # luamathaccents
 
-**Version 1.0 (2026/07/26)**
+**Version 1.1 (2026/10/30)**
 
 Type accented mathematical symbols directly in your source file using
 Unicode combining characters. With luamathaccents loaded, the two-character
